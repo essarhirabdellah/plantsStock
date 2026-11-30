@@ -23,16 +23,16 @@
       <div class="drawer-body">
         <ul class="navbar-nav me-auto mb-2 md:mb-0">
           <li class="nav-item">
-            <a class="nav-link active" aria-current="page" href="#">Home</a>
+            <a class="nav-link active" aria-current="page" href="#" id="home">Home</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">KBI</a>
+            <a class="nav-link" href="#" id="kpi">KBI</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#">Weather</a>
+            <a class="nav-link" href="#" id="weather">Weather</a>
           </li>
            <li class="nav-item">
-            <a class="nav-link" href="#">About</a>
+            <a class="nav-link" href="#" id="about">About</a>
           </li>
         </ul>
         
@@ -42,7 +42,43 @@
 </nav>
  </header> 
  <main>
+   <section class="p-3" id="home">
+     <div class="d-flex  justify-content-between gap-2" id="sort-and-search">
+        <div class="col-8">
+        <form class="hstack gap-2" role="search">
+          <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
+          <button class="btn-solid btn-icon theme-secondary" type="submit">
+            <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" aria-hidden="true" role="img" width="20" height="20" viewBox="0 0 24 24" style="color: rgb(74, 85, 101); opacity: 1; transform: rotate(0deg);"><path fill="currentColor" d="m19.6 21l-6.3-6.3q-.75.6-1.725.95T9.5 16q-2.725 0-4.612-1.888T3 9.5t1.888-4.612T9.5 3t4.613 1.888T16 9.5q0 1.1-.35 2.075T14.7 13.3l6.3 6.3zM9.5 14q1.875 0 3.188-1.312T14 9.5t-1.312-3.187T9.5 5T6.313 6.313T5 9.5t1.313 3.188T9.5 14"></path></svg>
+          </button>
+        </form>
+        </div>
+        <div class="input-group mb-3 ">
+  <label class="input-group-text" for="inputGroupSelect01">Sort</label>
+  <select class="form-control" id="inputGroupSelect01">
+    <option selected>Choose...</option>
+    <option value="1">A-Z</option>
+    <option value="2">Z-A</option>
+    <option value="3">Ascending</option>
+    <option value="3">Descending</option>
+  </select>
+</div>
+     </div>
+     <div id="show-cards">
+        
+     </div>
+     <div id="notfoundcard">
 
+     </div>
+   </section>
+   <section id="kpi">
+
+   </section>
+   <section id="weather">
+
+   </section>
+   <section id="about">
+
+   </section>
  </main>    
 </body>
 </html>
