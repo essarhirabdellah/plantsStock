@@ -1,9 +1,15 @@
 import {fetchfile} from './datamagment.js'
 //html elements============================================
 let elmbodycards = document.querySelector('#show-cards')
+let plant_category_option = document.querySelector('.myplantcategory')
 //=========================================================
 function printalldata(plants) {
+    let list_of_category = []
     for (let plant of plants) {
+        if (!list_of_category.includes(plant.category)) {
+            list_of_category.push(plant.category)
+            plant_category_option.insertAdjacentHTML('beforeend',`<option selected>${plant.category}</option>`)
+        }
         elmbodycards.insertAdjacentHTML('beforeend',`
             <div class="card" style="width: 18rem;">
   <img src="${plant.image}" class="card-img-top" alt="...">
