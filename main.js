@@ -1,11 +1,14 @@
-import {fetchfile} from './datamagment.js'
+import {fetchFile} from './datamagment.js'
 //html elements============================================
-let elmbodycards = document.querySelector('#show-cards')
-let plant_category_option = document.querySelector('.myplantcategory')
+let elmBodyCards = document.querySelector('#show-cards')
+//category options
+let plantCategoryOption = document.querySelector('.myplantcategory')
+let elmModul = document.querySelector("#add")
+// form for add formObjplant
+const form = document.getElementById('plantForm');
 //=========================================================
- let newplantsdata = []
-// localStorage.setItem('newplants',JSON.stringify(newplantsdata))
-function createCard(element, plant) {
+//creat card for a formObjplant
+function createCard(element, formObjplant) {
     // Main card
     let card = document.createElement('div');
     card.classList.add('card');
@@ -13,20 +16,20 @@ function createCard(element, plant) {
 
     // Image
     let image = document.createElement('img');
-    image.src = plant.image;
+    image.src = formObjplant.image;
     image.classList.add('card-img-top');
 
-    // Card body (title + scientific name)
+    // Card body (title + scientific keyFormObj)
     let cardBody = document.createElement('div');
     cardBody.classList.add('card-body');
 
     let title = document.createElement('h4');
     title.classList.add('card-title');
-    title.textContent = plant.name;
+    title.textContent = formObjplant.keyFormObj;
 
     let scientificName = document.createElement('p');
     scientificName.classList.add('card-text');
-    scientificName.textContent = plant.scientificName;
+    scientificName.textContent = formObjplant.scientificName;
 
     cardBody.append(title, scientificName);
 
@@ -36,15 +39,15 @@ function createCard(element, plant) {
 
     let liCategory = document.createElement('li');
     liCategory.classList.add('list-group-item');
-    liCategory.textContent = `category :${plant.category}`;
+    liCategory.textContent = `category :${formObjplant.category}`;
 
     let liQuantity = document.createElement('li');
     liQuantity.classList.add('list-group-item');
-    liQuantity.textContent = `quantity :${plant.quantity}`;
+    liQuantity.textContent = `quantity :${formObjplant.quantity}`;
 
     let liPrice = document.createElement('li');
     liPrice.classList.add('list-group-item');
-    liPrice.textContent = `price :${plant.price} DH`;
+    liPrice.textContent = `price :${formObjplant.price} DH`;
 
     ulInfo.append(liCategory, liQuantity, liPrice);
 
@@ -54,18 +57,20 @@ function createCard(element, plant) {
 
     let buttonEdit = document.createElement('button');
     buttonEdit.type = 'button';
-    buttonEdit.classList.add('btn-outline', 'theme-success');
+    buttonEdit.classList.add('edit','btn-outline', 'theme-success');
     buttonEdit.textContent = 'edit';
+    buttonEdit.dataset.id =  formObjplant.id
 
     let buttonRemove = document.createElement('button');
     buttonRemove.type = 'button';
-    buttonRemove.classList.add('btn-subtle', 'theme-danger');
+    buttonRemove.classList.add('remove','btn-subtle', 'theme-danger');
     buttonRemove.textContent = 'remove';
+    buttonRemove.dataset.id =  formObjplant.id
 
     footer.append(buttonEdit, buttonRemove);
 
     // Warning if low stock
-    if (plant.quantity < 5) {
+    if (formObjplant.quantity < 5) {
         let warning = document.createElement('span');
         warning.classList.add('chip', 'theme-danger');
         warning.textContent = 'few quantity';
@@ -77,26 +82,31 @@ function createCard(element, plant) {
     element.append(card);
 }
 //=========================================================
-function printalldata(plants) {
-    elmbodycards.textContent = ""
-    let list_of_category = []
-    for (let plant of plants) {
-        if (!list_of_category.includes(plant.category)) {
-            list_of_category.push(plant.category)
-            plant_category_option.insertAdjacentHTML('beforeend',`<option selected>${plant.category}</option>`)
+function printAllData(plantsData) {
+    elmBodyCards.textContent = ""
+    //list odf category
+    let listOfCategory = []
+    for (let formObjplant of plantsData) {
+        if (!listOfCategory.includes(formObjplant.category)) {
+            listOfCategory.push(formObjplant.category)
+            plantCategoryOption.insertAdjacentHTML('beforeend',`<option selected>${formObjplant.category}</option>`)
         }
-       createCard(elmbodycards, plant) 
+       createCard(elmBodyCards, formObjplant) 
     }
 }
-let plantsdata
-async function gettCards() {
+//varibal for all fetched data
+let plantsDataStock
+//local storge key
+const LS_KEY = "datakeystorgedata" 
+//git my data
+async function getData() {
     try{
-            let plantsFromdata = await fetchfile()
-            //get array of plants from json obj
-            plantsdata = plantsFromdata.plants
-            //save the varble in local
-            if (!'plants' in localStorage) {
-                localStorage.setItem('plants',JSON.stringify(plantsdata))
+            let plantsFromdata = await fetchFile()
+            //get array of plantsData from json obj
+            plantsDataStock = plantsFromdata.plants
+            //save the varble in localstorge
+            if (!LS_KEY  in localStorage) {
+                localStorage.setItem(LS_KEY,JSON.stringify(plantsDataStock))
             }
             
     }
@@ -104,21 +114,19 @@ async function gettCards() {
       console.log(eroor)
     }
 }
-gettCards()
+getData()
 //call function of print the data
-printalldata(JSON.parse(localStorage.getItem('plants')))
+printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
 //====== verifaction ================================================
-// form for add plant
-const form = document.getElementById('plantForm');
-//...................................................................
+//regexp obj
 const REGEX = {
     // Name: 2-50 chars, letters, spaces, accents, apostrophe, hyphen
     name: /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/,
     
-    // Scientific name: same as name but optional
+    // Scientific keyFormObj: same as keyFormObj but optional
     scientificName:  /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/,
      // Category: must be one of the allowed values
-      category: /^(Plante d'intérieur|Aromatique|Arbre fruitier|Succulente|Plante ornementale)$/,
+    category: /^(Plante d'intérieur|Aromatique|Arbre fruitier|Succulente|Plante ornementale)$/,
 
     // Price: positive number, up to 2 decimals (ex: 15, 15.5, 15.50)
     price: /^\d+$/,
@@ -127,44 +135,97 @@ const REGEX = {
     quantity: /^\d+$/,
     
     // Image URL: valid http/https URL
-    image:  /^https?:\/\/.+\.(jpg|jpeg|png|gif|webp|svg)(\?.*)?$/i,
+    image:  /^https?:\/\/.+\..+$/,
     
    
 };
-function verefaitform(e,validlist) {
+function verefaitform(e,validList) {
     e.preventDefault()
+    //creat form fragment from FoemData class
     const formData = new FormData(form)
-    const plant = Object.fromEntries(formData)
-    plant.price = Number(plant.price)
-    plant.quantity = Number(plant.quantity)
-    for (let name in plant) {
-        let input = document.querySelector(`[name=${name}]`)
-        if (REGEX[name].test(plant[name])) {
-            validlist.push(true)
+    const formObjplant = Object.fromEntries(formData)
+    formObjplant.price = Number(formObjplant.price)
+    formObjplant.quantity = Number(formObjplant.quantity)
+    for (let keyFormObj in formObjplant) {
+        let input = document.querySelector(`[name=${keyFormObj}]`)
+        if (REGEX[keyFormObj].test(formObjplant[keyFormObj])) {
+            validList.push(true)
             input.style.outline = '2px solid green'
         }
         else{
-            validlist.push(false)
+            validList.push(false)
             input.style.outline = '2px solid red'
         }
     }
-    return plant
+    formObjplant.id = Date.now()
+    return formObjplant
     
 }
 
 form.addEventListener('submit', (e) => {
-    let bln_list = []
-    verefaitform(e,bln_list)
-    if (!bln_list.includes(false)) {
-        console.log(true)
-        plantsdata.unshift(verefaitform(e,bln_list))
+    let blnList = []
+    verefaitform(e,blnList)
+    if (!e.target.classList.contains('edit')) {
+        
+    
+      if (!blnList.includes(false)) {
+        plantsDataStock.unshift(verefaitform(e,blnList))
         //call function of print the data
-        localStorage.setItem('plants',JSON.stringify(plantsdata))
-        printalldata(JSON.parse(localStorage.getItem('plants')))
+        localStorage.setItem(LS_KEY ,JSON.stringify(plantsDataStock))
+
+        printAllData(JSON.parse(localStorage.getItem(LS_KEY )))
         form.reset()
     }
-    bln_list = []  
+}
+    else{
+       if (!blnList.includes(false)) {
+          plantsDataStock[indexedit] = verefaitform(e,blnList)
+          localStorage.setItem(LS_KEY ,JSON.stringify(plantsDataStock))
+          printAllData(JSON.parse(localStorage.getItem(LS_KEY )))
+          form.classList.remove("edit")
+          form.reset() 
+       } 
+    }
+    blnList = []  
 
 });
 //=========================================================================
 //remove===================================================================
+function remove_card(e) {
+    let indexRemove = plantsDataStock.findIndex(formObjplant => formObjplant.id == e.target.dataset.id)
+    plantsDataStock.splice(indexRemove,1)
+    localStorage.setItem(LS_KEY ,JSON.stringify(plantsDataStock))
+    printAllData(JSON.parse(localStorage.getItem(LS_KEY )))
+       
+}
+//edit+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+let indexedit
+function editCard(e) {
+    console.log("edit")
+    form.classList.add("edit")
+    let lsData = JSON.parse(localStorage.getItem(LS_KEY ))
+    let etmeditfind = lsData.find(plant => plant.id == e.target.dataset.id)
+    indexedit = lsData.findIndex(plant => plant.id == e.target.dataset.id)
+    //get inputs from the form and add value of find 
+    let inputForEdit = form.querySelectorAll('input')
+    for (let input of inputForEdit) {
+        for(let item in etmeditfind){
+         if (input.name == item ) {
+            input.value = etmeditfind[item]
+         }  
+         }
+    }
+    //open the modul 
+    elmModul.click()
+    
+}
+//========================================================================
+//click in the doc
+document.addEventListener('click',(e)=>{
+    if (e.target.classList.contains('remove')) {
+        remove_card(e)
+    }
+    else if (e.target.classList.contains('edit')) {
+        editCard(e)
+    }
+})
