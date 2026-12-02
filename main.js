@@ -2,7 +2,7 @@ import {fetchFile} from './datamagment.js'
 //html elements============================================
 let elmBodyCards = document.querySelector('#show-cards')
 //category options
-let plantCategoryOption = document.querySelector('.myplantcategory')
+export let plantCategoryOption = document.querySelector('.myplantcategory')
 let elmModul = document.querySelector("#add")
 // form for add formObjplant
 const form = document.getElementById('plantForm');
@@ -82,16 +82,10 @@ function createCard(element, formObjplant) {
     element.append(card);
 }
 //=========================================================
-function printAllData(plantsData) {
+export function printAllData(plantsData) {
     elmBodyCards.textContent = ""
-    //list odf category
-    let listOfCategory = []
     for (let formObjplant of plantsData) {
-        if (!listOfCategory.includes(formObjplant.category)) {
-            listOfCategory.push(formObjplant.category)
-            plantCategoryOption.insertAdjacentHTML('beforeend',`<option selected>${formObjplant.category}</option>`)
-        }
-       createCard(elmBodyCards, formObjplant) 
+        createCard(elmBodyCards, formObjplant) 
     }
 }
 //varibal for all fetched data
@@ -199,11 +193,10 @@ function remove_card(e) {
        
 }
 //edit+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+export let lsData = JSON.parse(localStorage.getItem(LS_KEY))
 let indexedit
 function editCard(e) {
-    console.log("edit")
     form.classList.add("edit")
-    let lsData = JSON.parse(localStorage.getItem(LS_KEY ))
     let etmeditfind = lsData.find(plant => plant.id == e.target.dataset.id)
     indexedit = lsData.findIndex(plant => plant.id == e.target.dataset.id)
     //get inputs from the form and add value of find 
