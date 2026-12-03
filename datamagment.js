@@ -4,7 +4,6 @@ export async function fetchFile() {
     let data = await fetch('plants.json')
     data = await data.json()
     return data
-    console.log('hi')
 }
 //git data of loction
 export async function fetchWeather(lat, lon) {
@@ -17,7 +16,6 @@ export async function fetchWeather(lat, lon) {
             throw new Error('Failed to fetch weather data');
         }
         const data = await response.json();
-        console.log(data)
         creatCardweather(data.current_weather, lat, lon);
         
     } catch (error) {

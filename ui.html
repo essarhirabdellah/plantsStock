@@ -11,6 +11,8 @@
     <script src="weather.js" type="module" defer></script>
     <script src="morocancitiesinfo.js" type="module" defer></script>
     <script src="kpi.js" type="module" defer></script>
+    <script src="navbar.js" type="module" defer></script>
+
     <title>stock plants</title>
 </head>
 <body>
@@ -49,10 +51,10 @@
  </header>
   
  <main>
-  <section class="row" id="kpi-stock">
+  <section class="row d-none" id="kpi-stock">
     
    </section>
-  <section >
+  <section class="d-none" id="weather-global-section">
     <label class="form-label" for="comboboxCountry">city:</label>
 <div class="combobox" data-bs-toggle="combobox" data-bs-name="country">
   <input class="form-control combobox-input city-input" id="comboboxCountry" placeholder="Pick a city…">
@@ -64,7 +66,7 @@
 
 </div>
    </section>
-   <section class="p-3" id="home">
+   <section class="p-3" id="home-section">
      <div class="d-flex  justify-content-between gap-2" id="sort-and-search">
         <div class="col-4">
         <form class="hstack gap-2" id="seach-form" role="search">
