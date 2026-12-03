@@ -1,4 +1,4 @@
-import { lsData } from "./main.js";
+
 let elmKpiSection = document.querySelector('#kpi-stock')
 
 function stockCard(tilte,rsultNumber) {
@@ -33,7 +33,7 @@ col.append(card);
 // 9️⃣ Add to the page
 elmKpiSection.append(col);
 }
-let a =0
+let a = 0
 export function stockKpi(stock) {
         console.log(++a)
     elmKpiSection.textContent = ""

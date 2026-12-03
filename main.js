@@ -2,6 +2,7 @@ import {fetchFile} from './datamagment.js'
 import {stockKpi} from './kpi.js'
 //html elements============================================
 let elmBodyCards = document.querySelector('#show-cards')
+let elmBodyNotFound = document.querySelector('#notfoundcard')
 //category options
 export let plantCategoryOption = document.querySelector('.myplantcategory')
 let elmModul = document.querySelector("#add")
@@ -84,15 +85,19 @@ function createCard(element, formObjplant) {
 }
 //=========================================================
 export function printAllData(plantsData) {
+    elmBodyNotFound.classList.add('d-none')
     elmBodyCards.textContent = ""
     for (let formObjplant of plantsData) {
         createCard(elmBodyCards, formObjplant) 
+    }
+    if (elmBodyCards.textContent == "") {
+        elmBodyNotFound.classList.remove('d-none')
     }
 }
 //varibal for all fetched data
 let plantsDataStock
 //local storge key
-const LS_KEY = "datakeystorgedata" 
+export const LS_KEY = "datakeystorgedata" 
 //git my data
 async function getData() {
     try{
@@ -114,6 +119,7 @@ getData()
 printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
 //====== verifaction ================================================
 //regexp obj
+
 const REGEX = {
     // Name: 2-50 chars, letters, spaces, accents, apostrophe, hyphen
     name: /^[a-zA-ZÀ-ÿ\s'-]{2,50}$/,
@@ -141,6 +147,7 @@ function verefaitform(e,validList) {
     const formObjplant = Object.fromEntries(formData)
     formObjplant.price = Number(formObjplant.price)
     formObjplant.quantity = Number(formObjplant.quantity)
+    console.log(formObjplant)
     for (let keyFormObj in formObjplant) {
         let input = document.querySelector(`[name=${keyFormObj}]`)
         if (REGEX[keyFormObj].test(formObjplant[keyFormObj])) {
@@ -156,33 +163,34 @@ function verefaitform(e,validList) {
     return formObjplant
     
 }
-
+//get inputs from the form and add value of find 
+ let inputOfForm = form.querySelectorAll('input')
 form.addEventListener('submit', (e) => {
     let blnList = []
     verefaitform(e,blnList)
     if (!e.target.classList.contains('edit')) {
-        
-    
+        console.log('add part')
       if (!blnList.includes(false)) {
         plantsDataStock.unshift(verefaitform(e,blnList))
         //call function of print the data
-        localStorage.setItem(LS_KEY ,JSON.stringify(plantsDataStock))
-
-        printAllData(JSON.parse(localStorage.getItem(LS_KEY )))
+        localStorage.setItem(LS_KEY,JSON.stringify(plantsDataStock))
+        printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
         form.reset()
     }
 }
     else{
        if (!blnList.includes(false)) {
+          console.log('edit part')
+          inputOfForm.forEach(input => input.disabled = false)
           plantsDataStock[indexedit] = verefaitform(e,blnList)
           localStorage.setItem(LS_KEY ,JSON.stringify(plantsDataStock))
-          printAllData(JSON.parse(localStorage.getItem(LS_KEY )))
+          printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
           form.classList.remove("edit")
           form.reset() 
        } 
     }
     blnList = []  
-    stockKpi(JSON.parse(localStorage.getItem("datakeystorgedata")))
+    stockKpi(JSON.parse(localStorage.getItem(LS_KEY)))
 
 });
 //=========================================================================
@@ -191,23 +199,29 @@ function remove_card(e) {
     let indexRemove = plantsDataStock.findIndex(formObjplant => formObjplant.id == e.target.dataset.id)
     plantsDataStock.splice(indexRemove,1)
     localStorage.setItem(LS_KEY ,JSON.stringify(plantsDataStock))
-    printAllData(JSON.parse(localStorage.getItem(LS_KEY )))
-    stockKpi(JSON.parse(localStorage.getItem("datakeystorgedata")))
+    printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
+    stockKpi(JSON.parse(localStorage.getItem(LS_KEY)))
        
 }
 //edit+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
-export let lsData = JSON.parse(localStorage.getItem(LS_KEY))
 let indexedit
+let arrayDisbleInputs = ['name','scientificName','image']
 function editCard(e) {
     form.classList.add("edit")
-    let etmeditfind = lsData.find(plant => plant.id == e.target.dataset.id)
-    indexedit = lsData.findIndex(plant => plant.id == e.target.dataset.id)
-    //get inputs from the form and add value of find 
-    let inputForEdit = form.querySelectorAll('input')
-    for (let input of inputForEdit) {
+    console.log('creating')
+    let etmeditfind = JSON.parse(localStorage.getItem(LS_KEY)).find(plant => plant.id == e.target.dataset.id)
+    indexedit = JSON.parse(localStorage.getItem(LS_KEY)).findIndex(plant => plant.id == e.target.dataset.id)
+    console.log(e.target.dataset.id)
+    console.log(etmeditfind)
+    for (let input of inputOfForm) {
+        console.log(input)
         for(let item in etmeditfind){
          if (input.name == item ) {
             input.value = etmeditfind[item]
+            console.log(etmeditfind[item])
+            if (arrayDisbleInputs.includes(input.name)) {
+                input.disabled = true
+            }
          }  
          }
     }
@@ -220,8 +234,10 @@ function editCard(e) {
 document.addEventListener('click',(e)=>{
     if (e.target.classList.contains('remove')) {
         remove_card(e)
+        
     }
     else if (e.target.classList.contains('edit')) {
         editCard(e)
+        console.log('edit')
     }
 })
