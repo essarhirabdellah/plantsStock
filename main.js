@@ -1,4 +1,5 @@
 import {fetchFile} from './datamagment.js'
+import {stockKpi} from './kpi.js'
 //html elements============================================
 let elmBodyCards = document.querySelector('#show-cards')
 //category options
@@ -181,6 +182,7 @@ form.addEventListener('submit', (e) => {
        } 
     }
     blnList = []  
+    stockKpi(JSON.parse(localStorage.getItem("datakeystorgedata")))
 
 });
 //=========================================================================
@@ -190,6 +192,7 @@ function remove_card(e) {
     plantsDataStock.splice(indexRemove,1)
     localStorage.setItem(LS_KEY ,JSON.stringify(plantsDataStock))
     printAllData(JSON.parse(localStorage.getItem(LS_KEY )))
+    stockKpi(JSON.parse(localStorage.getItem("datakeystorgedata")))
        
 }
 //edit+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++

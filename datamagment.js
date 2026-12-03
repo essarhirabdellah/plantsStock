@@ -4,6 +4,7 @@ export async function fetchFile() {
     let data = await fetch('plants.json')
     data = await data.json()
     return data
+    console.log('hi')
 }
 //git data of loction
 export async function fetchWeather(lat, lon) {
