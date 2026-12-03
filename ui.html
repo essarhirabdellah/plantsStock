@@ -8,6 +8,8 @@
     <script src="main.js" type="module" defer></script>
     <script src="datamagment.js" type="module" defer></script>
     <script src="filter_and_sort.js" type="module" defer></script>
+    <script src="weather.js" type="module" defer></script>
+    <script src="morocancitiesinfo.js" type="module" defer></script>
     <title>stock plants</title>
 </head>
 <body>
@@ -32,7 +34,7 @@
             <a class="nav-link" href="#" id="kpi">KPI</a>
           </li>
           <li class="nav-item">
-            <a class="nav-link" href="#" id="weather">Weather</a>
+            <a class="nav-link" href="#" id="weather-btn">Weather</a>
           </li>
            <li class="nav-item">
             <a class="nav-link" href="#" id="about">About</a>
@@ -46,6 +48,18 @@
  </header>
   
  <main>
+  <section >
+    <label class="form-label" for="comboboxCountry">city:</label>
+<div class="combobox" data-bs-toggle="combobox" data-bs-name="country">
+  <input class="form-control combobox-input city-input" id="comboboxCountry" placeholder="Pick a city…">
+</div>
+<div class="menu" id="cities">
+
+</div>
+<div id="weather-section">
+
+</div>
+   </section>
    <section class="p-3" id="home">
      <div class="d-flex  justify-content-between gap-2" id="sort-and-search">
         <div class="col-4">
@@ -122,7 +136,6 @@
   <div class="dialog-footer">
     <button type="button" class="btn-solid theme-secondary" data-bs-dismiss="dialog">Close</button>
     <button type="submit" class="btn-solid theme-primary" id="save">Save</button>
-    <button type="submit" class="btn-solid d-none theme-primary" id="edit">Edit</button>
 
   </div>
  </form>
@@ -139,9 +152,7 @@
    <section id="kpi">
 
    </section>
-   <section id="weather">
-
-   </section>
+   
    <section id="about">
 
    </section>
