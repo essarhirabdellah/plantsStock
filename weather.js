@@ -130,7 +130,6 @@ function getLonLatCity(cityName) {
 }
  let inputCity =  document.querySelector('.city-input')
 inputCity.addEventListener('click',async (e)=>{
-    console.log('letin')
     getLonLatCity(e.target.value)
     await fetchWeather(latOfChoosenCity, longOfChoosenCity)
 })

@@ -5,8 +5,7 @@ let formOFSearch = document.querySelector('#seach-form')
 let inputSearch = formOFSearch.querySelector('input') 
 //filter by category===============================================
 function categoryFilter(category) {
-    let arrayFitered = JSON.parse(localStorage.getItem(LS_KEY)).filter(plant => plant.category == category)
-    printAllData(arrayFitered)
+    printAllData(JSON.parse(localStorage.getItem(LS_KEY)).filter(plant => plant.category == category))
     if (category == 'Choose...') {
         printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
     }
@@ -20,15 +19,18 @@ function sortCards(sortoption) {
     switch (sortoption) {
         case 'A-Z':
              printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a, b) => a.name.localeCompare(b.name)))
+
             break;
         case 'Z-A':
             printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a, b) => b.name.localeCompare(a.name)))
             break;
         case 'Ascending price':
              printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a,b) => a.price - b.price))
+
             break;
         case 'Descending price':
              printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a,b) => b.price - a.price))
+
             break;
         case 'Ascending quantity':
             printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a,b) => a.quantity - b.quantity))
@@ -37,6 +39,7 @@ function sortCards(sortoption) {
             printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a,b) => a.quantity - b.quantity))
             break;
         default:
+            printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
             break;
     }
 }
@@ -46,10 +49,23 @@ sortOptionsInputs.addEventListener('click',(e)=>{
 })
 //search bar=========================================================
 function searchFilter(inputsearch) {
-    let arraySearchInput = JSON.parse(localStorage.getItem(LS_KEY)).filter(plant => plant.name.includes(inputsearch))
-    printAllData(arraySearchInput)
+    printAllData(JSON.parse(localStorage.getItem(LS_KEY)).filter(plant => plant.name.includes(inputsearch)))
 }
 formOFSearch.addEventListener('input',(e)=>{
     e.preventDefault()
     searchFilter(inputSearch.value)
 })
+// ///////////////////////////////////////////trying
+// let filterobj = {
+//     item:'',
+//     search: '',
+//     category: '',
+//     sort:'',
+//     searching: function () {
+//         this.search
+//     },
+//     category:function () {
+//         this
+//     }
+
+// }

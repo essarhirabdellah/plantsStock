@@ -33,9 +33,7 @@ col.append(card);
 // 9️⃣ Add to the page
 elmKpiSection.append(col);
 }
-let a = 0
 export function stockKpi(stock) {
-        console.log(++a)
     elmKpiSection.textContent = ""
     //number plants types
     let numPlant = stock.length
