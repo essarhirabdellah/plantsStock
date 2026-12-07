@@ -104,6 +104,8 @@ async function getData() {
         let plantsFromdata = await fetchFile()
         //get array of plantsData from json obj
         plantsDataStock = plantsFromdata.plants
+        console.log(plantsDataStock)
+
         //save the varble in localstorge
         if (!LS_KEY in localStorage) {
             localStorage.setItem(LS_KEY, JSON.stringify(plantsDataStock))
@@ -111,7 +113,11 @@ async function getData() {
 
     }
     catch (eroor) {
-        console.log(eroor)
+         Swal.fire({
+  icon: "error",
+  title: error,
+  text: "Something went wrong!",
+});
     }
 }
 getData()

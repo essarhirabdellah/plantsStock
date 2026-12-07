@@ -19,6 +19,10 @@ export async function fetchWeather(lat, lon) {
         creatCardweather(data.current_weather, lat, lon);
         
     } catch (error) {
-        console.error(error);
+        Swal.fire({
+  icon: "error",
+  title: error,
+  text: "Something went wrong!",
+});
     }
 }

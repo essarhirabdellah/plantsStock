@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-MKn5NWVBEuQXJE7TSKSgPUmMiSCmVTfCsR+VSSeQpHnoyJQZZFn/kBn+Ht5jZDPQ" crossorigin="anonymous">
     <script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js" integrity="sha384-+PW0IDVGGwmpaBQvcXY+W0BcpHpITFB3dSfSoGvDdHtLbrLpSbpGcvtQRM/BJpz+" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="main.js" type="module" defer></script>
     <script src="datamagment.js" type="module" defer></script>
     <script src="filter_and_sort.js" type="module" defer></script>
@@ -42,6 +43,9 @@
           <li class="nav-item">
             <a class="nav-link" href="#" id="weather-btn">Weather</a>
           </li>
+          <li class="nav-item">
+            <a class="nav-link" href="#"  data-bs-toggle="dialog" data-bs-target="#scrollableBodyDialog" id="add">Add</a>
+          </li>
            <li class="nav-item">
             <a class="nav-link" href="#" id="about">About</a>
           </li>
@@ -70,8 +74,8 @@
 </div>
    </section>
    <section class="p-3" id="home-section">
-     <div class="d-flex  justify-content-between  gap-2" id="sort-and-search">
-        <div class="col-4">
+     <div class="d-flex  justify-content-between flex-wrap gap-2" id="sort-and-search">
+        <div class="" style="width: 100vw;">
         <form class="hstack gap-2" id="seach-form" role="search">
           <input class="form-control" type="search" placeholder="Search" aria-label="Search"/>
           <button class="btn-solid btn-icon theme-secondary" type="submit">
@@ -79,7 +83,7 @@
           </button>
         </form>
         </div>
-        <div class="input-group mb-3 ">
+        <div class="input-group  ">
          <label class="input-group-text" for="inputGroupSelect1">category</label>
   <select class="form-control myplantcategory" id="inputGroupSelect1">
   <option selected>Choose...</option>
@@ -87,7 +91,7 @@
     
   </select>
   </div>
-  <div class="input-group mb-3 ">
+  <div class="input-group  ">
          
   <label class="input-group-text" for="inputGroupSelect01">Sort</label>
   <select class="form-control sort-options" id="inputGroupSelect01">
@@ -101,9 +105,9 @@
   </select>
   </div>
   <div>
-  <button type="button" class="rounded-3 btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#scrollableBodyDialog" id="add">
+  <!-- <button type="button" class="rounded-3 btn-solid theme-primary" data-bs-toggle="dialog" data-bs-target="#scrollableBodyDialog" id="add">
   add
-</button>
+</button> -->
 </div>
 
 <dialog class="dialog dialog-scrollable d-flex " id="scrollableBodyDialog" aria-labelledby="scrollableBodyDialogLabel">
@@ -158,7 +162,7 @@
            </div>
          </div>
      </div>
-     <div class="grid  grid-cols-1 sm:grid-cols-2 container md:grid-cols-3" id="show-cards">
+     <div class="grid justify-content-center  grid-cols-1 sm:grid-cols-2 container md:grid-cols-3" id="show-cards">
         
      </div>
      

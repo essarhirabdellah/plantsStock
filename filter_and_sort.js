@@ -3,11 +3,12 @@ import {plantCategoryOption,LS_KEY,printAllData} from './main.js'
 let sortOptionsInputs = document.querySelector('.sort-options')
 let formOFSearch = document.querySelector('#seach-form')
 let inputSearch = formOFSearch.querySelector('input') 
+let localData = JSON.parse(localStorage.getItem(LS_KEY))
 //filter by category===============================================
 function categoryFilter(category) {
-    printAllData(JSON.parse(localStorage.getItem(LS_KEY)).filter(plant => plant.category == category))
+    printAllData(localData.filter(plant => plant.category == category))
     if (category == 'Choose...') {
-        printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
+        printAllData(localData)
     }
 }
 //input elm select of category option
@@ -18,28 +19,31 @@ plantCategoryOption.addEventListener('click',(e)=>{
 function sortCards(sortoption) {
     switch (sortoption) {
         case 'A-Z':
-             printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a, b) => a.name.localeCompare(b.name)))
+             printAllData(localData.sort((a, b) => a.name.localeCompare(b.name)))
 
             break;
         case 'Z-A':
-            printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a, b) => b.name.localeCompare(a.name)))
+            printAllData(localData.sort((a, b) => b.name.localeCompare(a.name)))
             break;
         case 'Ascending price':
-             printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a,b) => a.price - b.price))
+             printAllData(localData.sort((a,b) => a.price - b.price))
 
             break;
         case 'Descending price':
-             printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a,b) => b.price - a.price))
+             localData = localData.sort((a,b) => b.price - a.price)
+             printAllData(localData)
 
             break;
         case 'Ascending quantity':
-            printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a,b) => a.quantity - b.quantity))
+            localData = localData.sort((a,b) => a.quantity - b.quantity)
+            printAllData(localData)
             break;
         case 'Descending quantity':
-            printAllData(JSON.parse(localStorage.getItem(LS_KEY)).sort((a,b) => a.quantity - b.quantity))
+            localData = localData.sort((a,b) => a.quantity - b.quantity)
+            printAllData(localData)
             break;
         default:
-            printAllData(JSON.parse(localStorage.getItem(LS_KEY)))
+            printAllData(localData)
             break;
     }
 }
@@ -49,7 +53,13 @@ sortOptionsInputs.addEventListener('click',(e)=>{
 })
 //search bar=========================================================
 function searchFilter(inputsearch) {
-    printAllData(JSON.parse(localStorage.getItem(LS_KEY)).filter(plant => plant.name.includes(inputsearch)))
+    if (inputsearch.length > 1) {
+        printAllData(localData.filter(plant => plant.name.includes(inputsearch)))
+    }
+    else{
+        printAllData(localData) 
+    }
+    
 }
 formOFSearch.addEventListener('input',(e)=>{
     e.preventDefault()

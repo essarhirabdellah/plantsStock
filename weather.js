@@ -53,7 +53,6 @@ function getWeatherType(weather) {
 }
 
 export function creatCardweather(weather, lat, lon) {
-    console.log('ceating card')
     weatherElmSection.textContent = ""
     // 1️⃣ Main card container
     const card = document.createElement('div');
