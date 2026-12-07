@@ -123,7 +123,7 @@ printAllCities(cities)
 let longOfChoosenCity
 let latOfChoosenCity
 function getLonLatCity(cityName) {
-   let cityIndex = cities.findIndex(city => city.city = cityName)
+   let cityIndex = cities.findIndex(city => city.city == cityName)
    longOfChoosenCity = cities[cityIndex].long
    latOfChoosenCity = cities[cityIndex].lat
 }

@@ -104,7 +104,6 @@ async function getData() {
         let plantsFromdata = await fetchFile()
         //get array of plantsData from json obj
         plantsDataStock = plantsFromdata.plants
-        console.log(plantsDataStock)
 
         //save the varble in localstorge
         if (!LS_KEY in localStorage) {
